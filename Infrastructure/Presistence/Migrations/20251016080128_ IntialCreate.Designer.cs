@@ -11,7 +11,7 @@ using Presentation.Data.Contexts;
 namespace Presistence.Migrations
 {
     [DbContext(typeof(StoreDbContext))]
-    [Migration("20251011015614_IntialCreate")]
+    [Migration("20251016080128_ IntialCreate")]
     partial class IntialCreate
     {
         /// <inheritdoc />

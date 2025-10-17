@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Service;
 using ServiceAbstraction;
+using Shared;
 using Shared.DataTransferObjects;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -13,20 +15,20 @@ namespace Presentation.Controllers
         // Get All Products
         [HttpGet]
         // GET: baseUrl/api/Products
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllProducts()
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParms)
         {
-            var products = await _serviceManager.ProductService.GetAllProductsAsync();
-            return Ok(products ?? new List<ProductDto>()); // Return empty list if null
+            var products = await _serviceManager.ProductService.GetAllProductsAsync(queryParms);
+            return Ok(products);
         }
 
         // Get Product by Id
-        [HttpGet("{id:int}")]
+        [HttpGet("{id:int}")] 
         // GET: baseUrl/api/Products/10
         public async Task<ActionResult<ProductDto>> GetProduct(int id)
         {
             var product = await _serviceManager.ProductService.GetProductByIdAsync(id);
             if (product == null) return NotFound();
-            return Ok(product);
+            return Ok(product); 
         }
 
         // Get All Brands
