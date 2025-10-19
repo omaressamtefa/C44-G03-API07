@@ -2,7 +2,7 @@
 using Service;
 using ServiceAbstraction;
 using Shared;
-using Shared.DataTransferObjects;
+using Shared.DataTransferObjects.ProductModule;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 

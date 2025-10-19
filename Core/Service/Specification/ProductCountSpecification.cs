@@ -1,4 +1,4 @@
-﻿using DomainLibrary.Models;
+﻿using DomainLibrary.Models.ProductModule;
 using Shared;
 using System;
 using System.Collections.Generic;

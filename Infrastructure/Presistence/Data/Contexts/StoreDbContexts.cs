@@ -1,4 +1,4 @@
-﻿using DomainLibrary.Models;
+﻿using DomainLibrary.Models.ProductModule;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Data.Configurations;
 using System.Reflection;

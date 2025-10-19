@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
-using DomainLibrary.Models;
-using Shared.DataTransferObjects;
+using DomainLibrary.Models.ProductModule;
+using Shared.DataTransferObjects.ProductModule;
 
 namespace Service.MappingProfiles
 {

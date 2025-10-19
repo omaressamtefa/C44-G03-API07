@@ -4,10 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DomainLibrary.Models
+namespace DomainLibrary.Exceptions
 {
-    public class ProductType : BaseEntity<int>
+    public class NotFoundException(string message) : Exception(message)
     {
-        public string Name { get; set; } = null!;
     }
 }

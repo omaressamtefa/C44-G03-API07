@@ -1,5 +1,5 @@
 ﻿using Shared;
-using Shared.DataTransferObjects;
+using Shared.DataTransferObjects.ProductModule;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +14,7 @@ namespace ServiceAbstraction
         Task<PaginatedResult<ProductDto>> GetAllProductsAsync(ProductQueryParams queryParms);
 
         // Get product by id
-        Task<ProductDto?> GetProductByIdAsync(int id);
+        Task<ProductDto> GetProductByIdAsync(int id);
 
         // Get all Brands
         Task<IEnumerable<BrandDto>> GetAllBrandsAsync();

@@ -1,5 +1,5 @@
 ﻿using DomainLibrary.Contracts;
-using DomainLibrary.Models;
+using DomainLibrary.Models.ProductModule;
 using Microsoft.EntityFrameworkCore;
 using Presentation.Data.Contexts;
 using System;

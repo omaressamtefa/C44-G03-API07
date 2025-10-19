@@ -1,5 +1,9 @@
 ﻿using DomainLayer.Contracts;
 using DomainLibrary.Contracts;
+using E_Commerce.Web.CustomMiddleWares;
+using E_Commerce.Web.Extensions;
+using E_Commerce.Web.Factories;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using Presentation.Data.Contexts;
@@ -8,43 +12,36 @@ using Presistence.Repositories;
 using Service;
 using Service.MappingProfiles;
 using ServiceAbstraction;
+using Shared.ErrorModels;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container
+#region Add services to the container
 builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerServices();
 
-builder.Services.AddDbContext<StoreDbContext>(options =>
-{
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
-});
 
-builder.Services.AddScoped<IDataSeeding, DataSeeding>();
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-builder.Services.AddAutoMapper(config => config.AddProfile(new ProductProfile()), typeof(Service.AssemblyReference).Assembly);
-builder.Services.AddScoped<IServiceManager, ServiceManager>();
+builder.Services.AddInfrastructureServices(builder.Configuration);
+builder.Services.AddApplicationServices();
 
+builder.Services.AddWebApplicationServices();
+
+
+#endregion
 var app = builder.Build();
-
-// Run data seeding
-using (var scope = app.Services.CreateScope())
-{
-    var services = scope.ServiceProvider;
-    var seeder = services.GetRequiredService<IDataSeeding>();
-    await seeder.DataSeedAysnc();
-}
-
-// Configure HTTP pipeline
+app.SeedDataAsync();
+#region Configure HTTP pipeline
+app.UseCustomExceptionMiddleware();
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    
+    app.UseSwaggerMiddlewares();
 }
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.MapControllers();
 
+#endregion
 app.Run();
+

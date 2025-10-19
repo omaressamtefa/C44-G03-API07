@@ -1,10 +1,11 @@
 ﻿using AutoMapper;
 using DomainLayer.Contracts;
-using DomainLibrary.Models;
+using DomainLibrary.Exceptions;
+using DomainLibrary.Models.ProductModule;
 using Service.Specification;
 using ServiceAbstraction;
 using Shared;
-using Shared.DataTransferObjects;
+using Shared.DataTransferObjects.ProductModule;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -42,15 +43,17 @@ namespace Service
             return _mapper.Map<IEnumerable<ProductType>, IEnumerable<TypeDto>>(types);
         }
 
-        public async Task<ProductDto?> GetProductByIdAsync(int id)
+        public async Task<ProductDto> GetProductByIdAsync(int id)
         {
             var repo = _unitOfWork.GetRepository<Product, int>();
             var specification = new ProductWithBrandAndTypeSpecification(id);
-            var product = await repo.GetByIdAsync(specification); // Matches IGenericRepository
+            var product = await repo.GetByIdAsync(specification);
+
             if (product == null)
             {
-                return null;
+                throw new ProductNotFoundException(id);
             }
+
             return _mapper.Map<Product, ProductDto>(product);
         }
     }

@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DomainLibrary.Models
+namespace Shared.DataTransferObjects.ProductModule
 {
-    public class ProductBrand : BaseEntity <int>
+    public class TypeDto
     {
+        public int Id { get; set; }
         public string Name { get; set; } = null!;
-        //public ICollection<Product> Products { get; set; } = new HashSet<Product>();
     }
 }

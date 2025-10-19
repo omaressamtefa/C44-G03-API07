@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DomainLibrary.Models
+namespace DomainLibrary.Models.ProductModule
 {
     public class Product : BaseEntity<int>
     {
