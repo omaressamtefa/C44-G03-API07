@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Presentation.Data.Contexts;
+using Presistence.Identity;
 using Presistence.Repositories;
 using StackExchange.Redis;
 using System;
@@ -29,6 +30,10 @@ namespace Presistence
             services.AddSingleton<IConnectionMultiplexer>(c =>
             {
                 return ConnectionMultiplexer.Connect(configuration.GetConnectionString("RedisConnection"));
+            });
+            services.AddDbContext<StoreIdentityDbContext>(options =>
+            {
+                options.UseSqlServer(configuration.GetConnectionString("IdentityConnection"));
             });
 
             return services;

@@ -10,14 +10,14 @@ using System.Threading.Tasks;
 
 namespace Presistence.Repositories
 {
-    internal class BasketRepository(ConnectionMultiplexer connection) : IBasketRepository
+    internal class BasketRepository(IConnectionMultiplexer connection) : IBasketRepository
     {
         private readonly IDatabase _database = connection.GetDatabase();
 
         public async Task<Basket?> CreateOrUpdateBasketAsync(Basket basket, TimeSpan? timeToLive = null)
         {
             var jsonBasket = JsonSerializer.Serialize(basket);
-            var isCreatedOrUpdated = await _database.StringSetAsync(basket.Id, jsonBasket, timeToLive);
+            var isCreatedOrUpdated = await _database.StringSetAsync(basket.Id, jsonBasket, timeToLive??TimeSpan.FromDays(3));
             if (isCreatedOrUpdated)
                 return await GetBasketAsync(basket.Id);
             return null;
