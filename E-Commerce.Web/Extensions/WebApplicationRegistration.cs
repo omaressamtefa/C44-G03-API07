@@ -10,6 +10,7 @@ namespace E_Commerce.Web.Extensions
             using var scope = app.Services.CreateScope();
             var seed = scope.ServiceProvider.GetRequiredService<IDataSeeding>();
             await seed.DataSeedAysnc();
+            await seed.IdentityDataSeedAsync();
         }
         public static IApplicationBuilder UseCustomExceptionMiddleware(this IApplicationBuilder app)
         {

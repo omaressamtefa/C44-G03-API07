@@ -3,5 +3,7 @@
     public interface IDataSeeding
     {
         Task DataSeedAysnc();
+        Task IdentityDataSeedAsync();
+
     }
 }

@@ -1,5 +1,7 @@
 ﻿using DomainLayer.Contracts;
 using DomainLibrary.Contracts;
+using DomainLibrary.Models.IdentityModule;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -35,7 +37,9 @@ namespace Presistence
             {
                 options.UseSqlServer(configuration.GetConnectionString("IdentityConnection"));
             });
-
+            services.AddIdentityCore<ApplicationUser>()
+                    .AddRoles<IdentityRole>()
+                    .AddEntityFrameworkStores<StoreIdentityDbContext>();
             return services;
         }
     }

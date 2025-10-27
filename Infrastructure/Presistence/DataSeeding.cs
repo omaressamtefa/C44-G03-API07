@@ -1,5 +1,7 @@
 ﻿using DomainLibrary.Contracts;
+using DomainLibrary.Models.IdentityModule;
 using DomainLibrary.Models.ProductModule;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Presentation.Data.Contexts;
 using System;
@@ -11,14 +13,10 @@ using System.Threading.Tasks;
 
 namespace Presistence
 {
-    public class DataSeeding : IDataSeeding
+    public class DataSeeding(StoreDbContext _dbContext,
+        UserManager<ApplicationUser> _userManager,
+        RoleManager<IdentityRole> _roleManager)  : IDataSeeding
     {
-        private readonly StoreDbContext _dbContext;
-
-        public DataSeeding(StoreDbContext dbContext)
-        {
-            _dbContext = dbContext;
-        }
 
         public async Task DataSeedAysnc()
         {
@@ -101,6 +99,47 @@ namespace Presistence
             catch (Exception ex)
             {
                 Console.WriteLine($"❌ Data seeding failed: {ex.Message}");
+            }
+        }
+
+        public async Task IdentityDataSeedAsync()
+        {
+            try
+            {
+                if (!_roleManager.Roles.Any())
+                {
+                    await _roleManager.CreateAsync(new IdentityRole("Admin"));
+                    await _roleManager.CreateAsync(new IdentityRole("SuperAdmin"));
+                }
+
+                if (!_userManager.Users.Any())
+                {
+                    var user01 = new ApplicationUser()
+                    {
+                        Email = "Mohamed@gmail.com",
+                        DisplayName = "Mohamed Aly",
+                        UserName = "MohamedAly",
+                        PhoneNumber = "01234569874"
+                    };
+
+                    var user02 = new ApplicationUser()
+                    {
+                        Email = "Salma@gmail.com",
+                        DisplayName = "Salma Mohamed",
+                        UserName = "SalmaMohamed",
+                        PhoneNumber = "01165432987"
+                    };
+
+                    await _userManager.CreateAsync(user01, "P@ssword");
+                    await _userManager.CreateAsync(user02, "P@ssword");
+
+                    await _userManager.AddToRoleAsync(user01, "Admin");
+                    await _userManager.AddToRoleAsync(user02, "SuperAdmin");
+                }
+            }
+            catch (Exception ex)
+            {
+                // To Do
             }
         }
     }
