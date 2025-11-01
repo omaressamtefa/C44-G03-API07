@@ -24,5 +24,10 @@ namespace Service
         public IBasketService BasketService => _LazyBasketService.Value;
         private readonly Lazy<IAuthenticationService> _LazyAuthenticationService = new Lazy<IAuthenticationService>( () => new AuthenticationService(_userManager, _configuration, _mapper));
         public IAuthenticationService AuthenticationService => _LazyAuthenticationService.Value;
+
+        private readonly Lazy<IOrderService> _LazyOrderService =
+        new Lazy<IOrderService>(() =>
+        new OrderService(_mapper, _basketRepository, _unitOfWork));
+        public IOrderService OrderService => _LazyOrderService.Value;
     }
 }

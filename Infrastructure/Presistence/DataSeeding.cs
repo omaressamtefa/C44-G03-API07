@@ -1,5 +1,6 @@
 ﻿using DomainLibrary.Contracts;
 using DomainLibrary.Models.IdentityModule;
+using DomainLibrary.Models.OrderModule;
 using DomainLibrary.Models.ProductModule;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -90,6 +91,28 @@ namespace Presistence
                     else
                     {
                         Console.WriteLine($"⚠️ File not found: {productsPath}");
+                    }
+                }
+                if (!_dbContext.Set<DeliveryMethod>().Any())
+                {
+                    var deliveryPath = Path.Combine(dataSeedPath, "delivery.json");
+
+                    if (File.Exists(deliveryPath))
+                    {
+                        var json = await File.ReadAllTextAsync(deliveryPath);
+                        var deliveryMethods = JsonSerializer.Deserialize<List<DeliveryMethod>>(json);
+
+                        if (deliveryMethods != null && deliveryMethods.Count > 0)
+                        {
+                            await _dbContext.Set<DeliveryMethod>().AddRangeAsync(deliveryMethods);
+                            await _dbContext.SaveChangesAsync(); // Don't forget this!
+
+                            Console.WriteLine($"Seeded {deliveryMethods.Count} delivery methods.");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine($"File not found: {deliveryPath}");
                     }
                 }
 
